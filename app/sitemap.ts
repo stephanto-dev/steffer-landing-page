@@ -8,7 +8,7 @@ type PostSlugEntry = {
   _updatedAt?: string;
 };
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.steffer.com.br";
@@ -33,9 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await client.fetch<PostSlugEntry[]>(
       postSlugsQuery,
       {},
-      {
-        next: { revalidate: 3600, tags: ["sitemap"] },
-      },
     );
     const postRoutes = posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
