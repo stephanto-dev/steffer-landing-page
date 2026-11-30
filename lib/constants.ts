@@ -14,3 +14,5 @@ export const DEFAULT_OG_IMAGE = {
   alt: "Steffer - Tecnologia sob medida para o seu negócio",
   type: "image/png" as const,
 };
+
+export const INDEXNOW_KEY = "0373a29abe7428d333fe8e7840de8658";

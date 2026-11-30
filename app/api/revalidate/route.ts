@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { submitToIndexNow } from "@/lib/indexnow";
 
 type SanityWebhookBody = {
   _type?: string;
@@ -36,6 +37,17 @@ export async function POST(request: Request) {
     revalidateTag(`post:${slug}`, "default");
     revalidatePath(`/blog/${slug}`);
   }
+
+  after(async () => {
+    if (body._type === "post" && slug) {
+      const urls = [
+        `https://www.steffer.com.br/blog/${slug}`,
+        "https://www.steffer.com.br/blog",
+        "https://www.steffer.com.br/sitemap.xml",
+      ];
+      await submitToIndexNow(urls);
+    }
+  });
 
   return NextResponse.json({
     revalidated: true,
