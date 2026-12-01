@@ -6,27 +6,29 @@ import { postSlugsQuery } from "@/sanity/queries";
 type PostSlugEntry = {
   slug: string;
   _updatedAt?: string;
+  publishedAt?: string;
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.steffer.com.br";
+  const staticLastModified = "2026-12-01";
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date() },
-    { url: `${baseUrl}/sobre`, lastModified: new Date() },
-    { url: `${baseUrl}/blog`, lastModified: new Date() },
-    { url: `${baseUrl}/servicos/desenvolvimento-de-software`, lastModified: new Date() },
-    { url: `${baseUrl}/servicos/sites-e-landing-pages`, lastModified: new Date() },
-    { url: `${baseUrl}/servicos/consultoria-automacao`, lastModified: new Date() },
-    { url: `${baseUrl}/servicos/dados-dashboards`, lastModified: new Date() },
-    { url: `${baseUrl}/teko`, lastModified: new Date() },
-    { url: `${baseUrl}/cases/hospital-felicio-rocho`, lastModified: new Date() },
-    { url: `${baseUrl}/diagnostico-gratuito`, lastModified: new Date() },
-    { url: `${baseUrl}/solucoes/atendimento-whatsapp-com-ia`, lastModified: new Date() },
-    { url: `${baseUrl}/solucoes/automacao-com-ia-para-ecommerce`, lastModified: new Date() },
-    { url: `${baseUrl}/solucoes/software-sob-medida-para-pme`, lastModified: new Date() },
-    { url: `${baseUrl}/solucoes/dev-agencia-ou-consultoria`, lastModified: new Date() },
+    { url: baseUrl, lastModified: staticLastModified },
+    { url: `${baseUrl}/sobre`, lastModified: staticLastModified },
+    { url: `${baseUrl}/blog`, lastModified: staticLastModified },
+    { url: `${baseUrl}/servicos/desenvolvimento-de-software`, lastModified: staticLastModified },
+    { url: `${baseUrl}/servicos/sites-e-landing-pages`, lastModified: staticLastModified },
+    { url: `${baseUrl}/servicos/consultoria-automacao`, lastModified: staticLastModified },
+    { url: `${baseUrl}/servicos/dados-dashboards`, lastModified: staticLastModified },
+    { url: `${baseUrl}/teko`, lastModified: staticLastModified },
+    { url: `${baseUrl}/cases/hospital-felicio-rocho`, lastModified: staticLastModified },
+    { url: `${baseUrl}/diagnostico-gratuito`, lastModified: staticLastModified },
+    { url: `${baseUrl}/solucoes/atendimento-whatsapp-com-ia`, lastModified: staticLastModified },
+    { url: `${baseUrl}/solucoes/automacao-com-ia-para-ecommerce`, lastModified: staticLastModified },
+    { url: `${baseUrl}/solucoes/software-sob-medida-para-pme`, lastModified: staticLastModified },
+    { url: `${baseUrl}/solucoes/dev-agencia-ou-consultoria`, lastModified: staticLastModified },
   ];
 
   try {
@@ -36,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
     const postRoutes = posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post._updatedAt ? new Date(post._updatedAt) : new Date(),
+      lastModified: post._updatedAt || post.publishedAt,
     }));
 
     return [...staticRoutes, ...postRoutes];

@@ -32,6 +32,7 @@ export async function POST(request: Request) {
   revalidateTag("sitemap", "default");
   revalidatePath("/blog");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
 
   if (slug) {
     revalidateTag(`post:${slug}`, "default");
