@@ -45,6 +45,7 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
+            "@id": "https://www.steffer.com.br/#organization",
             name: "Steffer",
             alternateName: "Stefer",
             description:
@@ -84,6 +85,30 @@ export default function Home() {
               "ChatGPT",
               "APIs",
               "Integração de Sistemas",
+            ],
+            makesOffer: [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "SoftwareApplication",
+                  name: "Teko",
+                  url: "https://www.steffer.com.br/teko",
+                  applicationCategory: "BusinessApplication",
+                  operatingSystem: "Web",
+                },
+              },
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "SoftwareApplication",
+                  "@id": "https://lp.vysion.steffer.com.br/#software",
+                  name: "VYSION",
+                  url: "https://lp.vysion.steffer.com.br/",
+                  applicationCategory: "MedicalApplication",
+                  operatingSystem: "Web",
+                  description: "Plataforma clínica para neuroimunologia: histórico clínico, protocolos, exames e agenda num só lugar, para equipes que acompanham pessoas com esclerose múltipla.",
+                },
+              },
             ],
             sameAs: [],
           }),

@@ -154,6 +154,12 @@ export function TekoSection() {
             </div>
           </motion.div>
         </div>
+        <Reveal className="mt-12 text-center text-sm sm:text-base text-foreground/60">
+          Também desenvolvemos o VYSION, plataforma clínica para neuroimunologia.{" "}
+          <a href="https://lp.vysion.steffer.com.br/" className="inline-flex items-center gap-1 text-primary hover:underline">
+            Conheça o VYSION <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </Reveal>
       </div>
     </section>
   )

@@ -104,6 +104,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a
+                  href="https://lp.vysion.steffer.com.br/"
+                  className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
+                >
+                  Vysion
+                </a>
+              </li>
+              <li>
                 <Link
                   href="/blog"
                   className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
