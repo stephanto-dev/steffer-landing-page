@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
-import { YoutubeShort } from "@/components/clientes/youtube-short"
+import { YoutubeVideo } from "@/components/youtube-video"
 import { ClientLogoImage } from "@/components/clientes/client-logo-image"
 import type { VideoTestimonial } from "@/lib/testimonials"
 
@@ -28,7 +28,7 @@ export function VideoCase({ testimonial, story, priority }: { testimonial: Video
   return (
     <article id={testimonial.anchor} className="grid items-start gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
       <Reveal className="mx-auto w-full max-w-xs md:sticky md:top-28">
-        <YoutubeShort youtubeId={testimonial.youtubeId} title={testimonial.name} priority={priority} />
+        <YoutubeVideo youtubeId={testimonial.youtubeId} title={testimonial.name} priority={priority} />
       </Reveal>
 
       <Reveal index={1} className="space-y-5">

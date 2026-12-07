@@ -3,21 +3,33 @@
 import { useState } from "react"
 import { Play } from "lucide-react"
 
-type YoutubeShortProps = {
+type YoutubeVideoProps = {
   youtubeId: string
-  /** Who speaks in the video, used in the play button label and iframe title */
+  /** Who speaks or what the video shows, used in the play button label and iframe title */
   title: string
+  /** Shorts are vertical (9:16); regular videos are horizontal (16:9) */
+  orientation?: "vertical" | "horizontal"
+  /** Own cover image; defaults to YouTube's thumbnail */
+  posterSrc?: string
+  /** Load the cover right away (first video on screen, the page's LCP) instead of lazily */
   priority?: boolean
 }
 
-// Lite embed: shows only the thumbnail until the click, so the home does not
+// Lite embed: shows only the cover until the click, so the page does not
 // load YouTube's ~1MB player up front. youtube-nocookie avoids tracking cookies
 // before the visitor chooses to play.
-export function YoutubeShort({ youtubeId, title, priority }: YoutubeShortProps) {
+export function YoutubeVideo({
+  youtubeId,
+  title,
+  orientation = "vertical",
+  posterSrc,
+  priority,
+}: YoutubeVideoProps) {
   const [isPlaying, setIsPlaying] = useState(false)
+  const aspectClassName = orientation === "vertical" ? "aspect-[9/16]" : "aspect-video"
 
   return (
-    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-card bg-foreground">
+    <div className={`relative ${aspectClassName} w-full overflow-hidden rounded-card bg-foreground`}>
       {isPlaying ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
@@ -30,15 +42,15 @@ export function YoutubeShort({ youtubeId, title, priority }: YoutubeShortProps) 
         <button
           type="button"
           onClick={() => setIsPlaying(true)}
-          aria-label={`Assistir ao depoimento: ${title}`}
+          aria-label={`Assistir ao vídeo: ${title}`}
           className="group absolute inset-0 h-full w-full"
         >
-          {/* hqdefault is 4:3 with black side bars for Shorts: object-cover crops it to 9:16 */}
+          {/* YouTube's hqdefault is 4:3 with black bars: object-cover crops it to the frame */}
           <img
-            src={`https://i.ytimg.com/vi_webp/${youtubeId}/hqdefault.webp`}
+            src={posterSrc ?? `https://i.ytimg.com/vi_webp/${youtubeId}/hqdefault.webp`}
             alt=""
-            width={480}
-            height={360}
+            width={posterSrc ? 1280 : 480}
+            height={posterSrc ? 720 : 360}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             className="absolute inset-0 h-full w-full object-cover"

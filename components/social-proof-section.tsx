@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
-import { YoutubeShort } from "@/components/clientes/youtube-short"
+import { YoutubeVideo } from "@/components/youtube-video"
 import { TextTestimonialCard } from "@/components/clientes/text-testimonial-card"
 import { ClientLogoImage } from "@/components/clientes/client-logo-image"
 import { TEXT_TESTIMONIALS, VIDEO_TESTIMONIALS } from "@/lib/testimonials"
@@ -17,7 +17,7 @@ export function SocialProofSection() {
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-8 sm:grid-cols-2">
           {VIDEO_TESTIMONIALS.map((video, index) => (
             <Reveal key={video.anchor} index={index} className="flex flex-col">
-              <YoutubeShort youtubeId={video.youtubeId} title={video.name} />
+              <YoutubeVideo youtubeId={video.youtubeId} title={video.name} />
               <div className="mt-4">
                 <ClientLogoImage logo={video.logo} />
               </div>
