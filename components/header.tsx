@@ -9,7 +9,6 @@ import { useRouter, usePathname } from "next/navigation";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -28,7 +27,12 @@ export function Header() {
     }
   };
 
-  const services = [
+  const products: NavItem[] = [
+    { name: "Teko", href: "/teko" },
+    { name: "Vysion", href: "/vysion" },
+  ];
+
+  const services: NavItem[] = [
     {
       name: "Desenvolvimento de software",
       href: "/servicos/desenvolvimento-de-software",
@@ -84,43 +88,8 @@ export function Header() {
               Blog
             </Link>
 
-            <Link
-              href="/teko"
-              className="text-sm text-foreground/80 hover:text-primary transition-colors whitespace-nowrap"
-            >
-              Teko
-            </Link>
-
-            <div
-              className="relative group"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-sm text-foreground/80 hover:text-primary transition-colors py-2 whitespace-nowrap">
-                Serviços
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              {/* Invisible bridge to prevent dropdown from closing */}
-              <div className="absolute top-full left-0 w-full h-2" />
-
-              {servicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-card border border-border rounded-lg shadow-xl overflow-hidden">
-                  {services.map((service) => (
-                    <Link
-                      key={service.href}
-                      href={service.href}
-                      className="block px-4 py-3 text-sm text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DesktopNavDropdown label="Produtos" items={products} />
+            <DesktopNavDropdown label="Serviços" items={services} />
 
             <Link
               href="/clientes"
@@ -175,41 +144,8 @@ export function Header() {
               Blog
             </Link>
 
-            <Link
-              href="/teko"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
-            >
-              Teko
-            </Link>
-
-            <div className="flex flex-col gap-2">
-              <button
-                onClick={() => setServicesOpen(!servicesOpen)}
-                className="flex items-center justify-between text-foreground/80 hover:text-primary transition-colors text-sm font-medium text-left"
-              >
-                Serviços
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform flex-shrink-0 ${servicesOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              {servicesOpen && (
-                <div className="pl-3 flex flex-col gap-2 border-l-2 border-primary/30">
-                  {services.map((service) => (
-                    <Link
-                      key={service.href}
-                      href={service.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm text-foreground/70 hover:text-primary transition-colors"
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <MobileNavGroup label="Produtos" items={products} onNavigate={() => setMobileMenuOpen(false)} />
+            <MobileNavGroup label="Serviços" items={services} onNavigate={() => setMobileMenuOpen(false)} />
 
             <Link
               href="/clientes"
@@ -232,5 +168,101 @@ export function Header() {
         )}
       </div>
     </header>
+  );
+}
+
+type NavItem = { name: string; href: string };
+
+// Opens on hover and on click/Enter, so keyboard users can reach the items too.
+// Closes when the mouse or the focus leaves the whole group.
+function DesktopNavDropdown({ label, items }: { label: string; items: NavItem[] }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-1 text-sm text-foreground/80 hover:text-primary transition-colors py-2 whitespace-nowrap"
+      >
+        {label}
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {/* Invisible bridge to prevent dropdown from closing */}
+      <div className="absolute top-full left-0 w-full h-2" />
+
+      {isOpen && (
+        <div className="absolute top-full left-0 mt-2 w-64 bg-card border border-border rounded-lg shadow-xl overflow-hidden">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="block px-4 py-3 text-sm text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileNavGroup({
+  label,
+  items,
+  onNavigate,
+}: {
+  label: string;
+  items: NavItem[];
+  /** Closes the mobile menu after a link is chosen */
+  onNavigate: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center justify-between text-foreground/80 hover:text-primary transition-colors text-sm font-medium text-left"
+      >
+        {label}
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className={`transition-transform flex-shrink-0 ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {isOpen && (
+        <div className="pl-3 flex flex-col gap-2 border-l-2 border-primary/30">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              className="text-sm text-foreground/70 hover:text-primary transition-colors"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
