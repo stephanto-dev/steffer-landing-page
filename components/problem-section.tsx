@@ -1,5 +1,6 @@
 import { FileText, X, TrendingDown, HelpCircle } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
+import { ContactCTA } from "@/components/contact-cta"
 
 export function ProblemSection() {
   const problems = [
@@ -22,14 +23,14 @@ export function ProblemSection() {
   ]
 
   return (
-    <section className="py-20 md:py-32 px-6 bg-background">
-      <div className="max-w-7xl mx-auto">
-        <Reveal>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 text-balance">
+    <section className="section-y bg-background">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">
             Quanto dinheiro você está perdendo com <span className="text-primary">processos manuais?</span>
           </h2>
 
-          <p className="text-lg text-foreground/70 text-center mb-16 max-w-3xl mx-auto text-pretty">
+          <p className="section-subtitle">
             Se sua equipe gasta mais de 10 horas por semana em tarefas repetitivas, você está jogando dinheiro fora.
             Veja se você se identifica:
           </p>
@@ -40,11 +41,15 @@ export function ProblemSection() {
             const Icon = problem.icon
             return (
               <Reveal key={index} index={index} className="flex items-center gap-5 py-6">
-                <Icon className="h-8 w-8 text-primary flex-shrink-0" />
+                <Icon className="h-8 w-8 text-primary flex-shrink-0" aria-hidden="true" />
                 <p className="text-lg text-foreground leading-relaxed">{problem.title}</p>
               </Reveal>
             )
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <ContactCTA>Veja quanto pode economizar</ContactCTA>
         </div>
       </div>
     </section>

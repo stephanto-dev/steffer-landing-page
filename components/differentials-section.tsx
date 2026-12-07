@@ -40,28 +40,40 @@ export function DifferentialsSection() {
   ]
 
   return (
-    <section id="sobre" className="py-20 md:py-32 px-6 bg-background">
-      <div className="max-w-7xl mx-auto">
-        <Reveal>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-balance">Por que escolher a Steffer?</h2>
+    <section id="sobre" className="section-y bg-background">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">Por que escolher a Steffer?</h2>
         </Reveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {differentials.map((diff, index) => {
-            const Icon = diff.icon
-            return (
-              <div
-                key={index}
-                className="bg-gradient-to-br from-card to-card-secondary border border-primary/20 rounded-xl p-8 hover:border-accent/60 transition-all hover:shadow-lg hover:shadow-accent/20 glow-accent"
-              >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Icon className="h-6 w-6 text-primary" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          {/* 9:16 portrait: whole photo on lg, sticky beside the cards; 4:5 crop on mobile keeps both faces */}
+          <img
+            src="/images/socios-steffer.webp"
+            alt="Os dois sócios da Steffer, sorrindo lado a lado"
+            width={900}
+            height={1600}
+            loading="lazy"
+            className="w-full aspect-[4/5] lg:aspect-[9/16] lg:sticky lg:top-28 lg:self-start object-cover object-[center_40%] rounded-card border border-primary/20"
+          />
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {differentials.map((diff, index) => {
+              const Icon = diff.icon
+              return (
+                <div
+                  key={index}
+                  className="bg-gradient-to-br from-card to-card-secondary border border-primary/20 rounded-card p-8 hover:border-accent/60 transition-all hover:shadow-lg hover:shadow-accent/20 glow-accent"
+                >
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{diff.title}</h3>
+                  <p className="text-foreground/70 leading-relaxed">{diff.description}</p>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{diff.title}</h3>
-                <p className="text-foreground/70 leading-relaxed">{diff.description}</p>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

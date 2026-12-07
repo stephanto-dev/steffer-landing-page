@@ -121,6 +121,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* The two radii of the site: buttons/fields and cards */
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -141,6 +144,63 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+  /* Keyboard focus ring for every link and button */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Anchor jumps (#contato etc.) land below the fixed header */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Smooth anchor scrolling only for people who did not turn animations off */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Site-wide layout tokens: one set of measures for every section.
+   Section: 64px vertical on mobile, 96px from md; content 1280px + 24px sides.
+   Header: H2 32px → 48px, 16px to the subtitle, 48px to the content. */
+@utility section-y {
+  padding-block: 4rem;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+}
+
+@utility container-site {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+@utility section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+@utility section-title {
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: 3rem;
+  }
+}
+
+@utility section-subtitle {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+  text-wrap: pretty;
+  max-width: 48rem;
+  margin-inline: auto;
 }
 
 /* Elevation shadow for primary CTAs — offset + blur, not a zero-offset glow */

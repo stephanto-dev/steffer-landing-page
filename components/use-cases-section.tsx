@@ -2,8 +2,11 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
+import Link from "next/link"
 import { Reveal } from "@/components/motion/reveal"
+import { ContactCTA } from "@/components/contact-cta"
 import {
+  ArrowRight,
   ShoppingCart,
   Briefcase,
   Megaphone,
@@ -57,6 +60,7 @@ export function UseCasesSection() {
         },
       ],
       result: "Hospital Felício Rocho atingiu 100% de adesão clínica e eliminou erros de repasse manual",
+      productLink: { label: "Conheça o Teko", href: "/teko" },
     },
     {
       icon: ShoppingCart,
@@ -174,12 +178,10 @@ export function UseCasesSection() {
   ]
 
   return (
-    <section id="casos-de-uso" className="py-20 md:py-32 px-6 bg-card">
-      <div className="max-w-7xl mx-auto">
-        <Reveal>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-balance">
-            Nossas especialidades
-          </h2>
+    <section id="casos-de-uso" className="section-y bg-card">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">Nossas especialidades</h2>
         </Reveal>
 
         {/* Tabs */}
@@ -189,8 +191,10 @@ export function UseCasesSection() {
             return (
               <button
                 key={index}
+                type="button"
+                aria-pressed={activeTab === index}
                 onClick={() => setActiveTab(index)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all ${
+                className={`flex items-center gap-2 px-6 py-3 rounded-control font-semibold transition-all ${
                   activeTab === index
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
                     : "bg-background text-foreground/70 hover:text-foreground hover:bg-background/80 border border-primary/20"
@@ -204,7 +208,7 @@ export function UseCasesSection() {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-background border border-primary/20 rounded-2xl p-8 md:p-12 overflow-hidden">
+        <div className="bg-background border border-primary/20 rounded-card p-8 md:p-12 overflow-hidden">
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 12 }}
@@ -219,7 +223,7 @@ export function UseCasesSection() {
                 return (
                   <div
                     key={index}
-                    className={`p-6 rounded-xl border transition-all ${
+                    className={`p-6 rounded-card border transition-all ${
                       index % 2 === 0 ? "bg-card border-primary/20" : "bg-card-secondary border-primary/20"
                     }`}
                   >
@@ -231,11 +235,24 @@ export function UseCasesSection() {
               })}
             </div>
 
-            <div className="bg-primary/10 border border-primary/30 rounded-xl p-6">
+            <div className="bg-primary/10 border border-primary/30 rounded-card p-6">
               <p className="text-lg font-semibold text-primary mb-2">Resultado Real:</p>
               <p className="text-foreground/80 leading-relaxed">{tabs[activeTab].result}</p>
             </div>
+
+            {tabs[activeTab].productLink && (
+              <Link
+                href={tabs[activeTab].productLink.href}
+                className="mt-6 inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                {tabs[activeTab].productLink.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </motion.div>
+        </div>
+
+        <div className="mt-12 text-center">
+          <ContactCTA>Saiba mais</ContactCTA>
         </div>
       </div>
     </section>

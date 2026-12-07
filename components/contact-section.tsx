@@ -8,16 +8,17 @@ export function ContactSection() {
   return (
     <>
       <span id="forms" className="sr-only" />
-      <section id="contato" className="py-20 md:py-32 px-6 bg-card/50">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">Entre em contato</h2>
-            <p className="text-lg md:text-xl text-foreground/70 text-balance">
+      <section id="contato" className="section-y bg-card/50">
+        <div className="container-site">
+          <div className="section-header">
+            <h2 className="section-title">Entre em contato</h2>
+            <p className="section-subtitle">
               Preencha o formulário abaixo e nossa equipe entrará em contato em até 24 horas
             </p>
           </div>
 
-          <div className="border border-border rounded-2xl p-8 md:p-12 shadow-xl bg-card">
+          {/* Narrower on purpose: a form reads better at ~768px */}
+          <div className="max-w-3xl mx-auto border border-border rounded-card p-8 md:p-12 shadow-xl bg-card">
             {HUBSPOT_PORTAL_ID && HUBSPOT_FORM_ID ? (
               <HubSpotForm portalId={HUBSPOT_PORTAL_ID} formId={HUBSPOT_FORM_ID} region="na1" />
             ) : (
@@ -32,7 +33,7 @@ export function ContactSection() {
               </div>
             )}
 
-            <p className="text-sm text-foreground/60 text-center mt-6">
+            <p className="text-sm text-foreground/70 text-center mt-6">
               Ao enviar este formulário, você concorda com nossa política de privacidade
             </p>
           </div>

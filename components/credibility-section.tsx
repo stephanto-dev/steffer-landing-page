@@ -4,7 +4,7 @@ export function CredibilitySection() {
   const stats = [
     {
       number: "95%",
-      description: "das operações de IA falham em gerar valor real (MIT, 2024)",
+      description: "das operações de IA falham em gerar valor real (MIT, 2025)",
     },
     {
       number: "60%",
@@ -17,12 +17,10 @@ export function CredibilitySection() {
   ]
 
   return (
-    <section id="credibilidade" className="py-12 sm:py-20 md:py-32 px-4 sm:px-6 bg-card">
-      <div className="max-w-7xl mx-auto">
-        <Reveal>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-10 sm:mb-16 text-balance">
-            O problema real da implementação de IA
-          </h2>
+    <section id="credibilidade" className="section-y bg-card">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">O problema real da implementação de IA</h2>
         </Reveal>
 
         <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-border max-w-4xl mx-auto mb-10 sm:mb-12">

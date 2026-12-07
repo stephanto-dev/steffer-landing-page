@@ -1,28 +1,29 @@
 "use client"
 
 import Link from "next/link"
-import { Search, Zap, Wrench, Code2, Globe, Bot, BarChart3 } from "lucide-react"
+import { ScanSearch, Puzzle, RefreshCw, Code2, Globe, Bot, BarChart3 } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Reveal } from "@/components/motion/reveal"
 import { Card } from "@/components/ui/card"
+import { ContactCTA } from "@/components/contact-cta"
 
 export function SolutionSection() {
   const reduceMotion = useReducedMotion()
   const solutions = [
     {
-      icon: Search,
+      icon: ScanSearch,
       title: "Mapeamento e Diagnóstico Profundo",
       description:
         "Entendemos seu negócio, sua equipe e seus processos antes de sugerir qualquer automação. Identificamos onde a IA realmente faz sentido.",
     },
     {
-      icon: Zap,
+      icon: Puzzle,
       title: "Implementação Personalizada",
       description:
         "Criamos automações e agentes de IA sob medida que trabalham EM PARCERIA com sua equipe, economizando tempo sem substituir o fator humano.",
     },
     {
-      icon: Wrench,
+      icon: RefreshCw,
       title: "Suporte e Evolução Contínua",
       description:
         "Acompanhamento constante, ajustes e treinamento para garantir que a tecnologia continue gerando valor real.",
@@ -58,13 +59,11 @@ export function SolutionSection() {
   ]
 
   return (
-    <section id="servicos" className="py-20 md:py-32 px-6 bg-card-secondary">
-      <div className="max-w-7xl mx-auto">
-        <Reveal className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">Como a Steffer resolve</h2>
-          <p className="text-xl text-foreground/70 text-balance">
-            Tecnologia que se encaixa no seu dia a dia, não o contrário
-          </p>
+    <section id="servicos" className="section-y bg-card-secondary">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">Como a Steffer resolve</h2>
+          <p className="section-subtitle">Tecnologia que se encaixa no seu dia a dia, não o contrário</p>
         </Reveal>
 
         <div className="relative max-w-3xl mx-auto">
@@ -107,7 +106,7 @@ export function SolutionSection() {
             return (
               <Reveal key={service.href} index={index} className="h-full">
                 <Link href={service.href} className="block h-full">
-                  <Card className="h-full p-8 bg-background/50 border-primary/20 hover:border-primary/40 transition-all">
+                  <Card className="h-full p-8 rounded-card bg-background/50 border-primary/20 hover:border-primary/40 transition-all">
                     <Icon className="h-10 w-10 text-primary mb-4" />
                     <h3 className="text-xl font-bold mb-3">{service.title}</h3>
                     <p className="text-foreground/70 leading-relaxed">{service.description}</p>
@@ -116,6 +115,10 @@ export function SolutionSection() {
               </Reveal>
             )
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <ContactCTA>Agendar um papo</ContactCTA>
         </div>
       </div>
     </section>

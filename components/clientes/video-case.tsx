@@ -1,0 +1,53 @@
+import type { ReactNode } from "react"
+import { ArrowRight } from "lucide-react"
+import { Reveal } from "@/components/motion/reveal"
+import { YoutubeShort } from "@/components/clientes/youtube-short"
+import { ClientLogoImage } from "@/components/clientes/client-logo-image"
+import type { VideoTestimonial } from "@/lib/testimonials"
+
+export type VideoCaseStory = {
+  title: string
+  challenge: string
+  solution: string
+  result: string
+  /** Optional closing line after the result (e.g. the product the case became) */
+  note?: string
+  cta: { label: string; href: string }
+}
+
+function CaseParagraph({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <p className="leading-relaxed text-foreground/80">
+      <strong className="text-foreground">{label}</strong> {children}
+    </p>
+  )
+}
+
+export function VideoCase({ testimonial, story }: { testimonial: VideoTestimonial; story: VideoCaseStory }) {
+  return (
+    <article id={testimonial.anchor} className="grid items-start gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
+      <Reveal className="mx-auto w-full max-w-xs md:sticky md:top-28">
+        <YoutubeShort youtubeId={testimonial.youtubeId} title={testimonial.name} />
+      </Reveal>
+
+      <Reveal index={1} className="space-y-5">
+        <ClientLogoImage logo={testimonial.logo} />
+        <div>
+          <p className="text-lg font-semibold">{testimonial.name}</p>
+          <p className="text-sm text-foreground/70">{testimonial.role}</p>
+        </div>
+        <h3 className="text-2xl font-bold text-balance md:text-3xl">{story.title}</h3>
+        <CaseParagraph label="O desafio:">{story.challenge}</CaseParagraph>
+        <CaseParagraph label="A solução:">{story.solution}</CaseParagraph>
+        <CaseParagraph label="O resultado:">{story.result}</CaseParagraph>
+        {story.note && <p className="leading-relaxed text-foreground/80">{story.note}</p>}
+        <blockquote className="text-xl font-medium leading-snug text-foreground text-balance">
+          “{testimonial.quote}”
+        </blockquote>
+        <a href={story.cta.href} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+          {story.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </Reveal>
+    </article>
+  )
+}

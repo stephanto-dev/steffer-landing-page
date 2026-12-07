@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card"
 import { Check, X } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 
-const comparisons = [
+const comparisons: { criteria: string; steffer: CellValue; dev: CellValue; diy: CellValue; agency: CellValue }[] = [
   {
     criteria: "Tempo de implementação",
     steffer: "4-8 semanas",
@@ -42,100 +42,89 @@ const comparisons = [
   },
 ]
 
+type CellValue = string | boolean
+
+// ✓/✗ are icons only: the sr-only text gives screen readers "Sim"/"Não"
+function ComparisonCell({ value, highlight = false }: { value: CellValue; highlight?: boolean }) {
+  if (typeof value === "boolean") {
+    return value ? (
+      <>
+        <Check className="h-5 w-5 text-primary mx-auto" aria-hidden="true" />
+        <span className="sr-only">Sim</span>
+      </>
+    ) : (
+      <>
+        <X className="h-5 w-5 text-foreground/50 mx-auto" aria-hidden="true" />
+        <span className="sr-only">Não</span>
+      </>
+    )
+  }
+  return <span className={`text-sm ${highlight ? "text-primary font-semibold" : "text-foreground/70"}`}>{value}</span>
+}
+
+const competitors = [
+  { key: "dev", label: "Contratar Dev" },
+  { key: "diy", label: "Fazer Sozinho" },
+  { key: "agency", label: "Agência" },
+] as const
+
 export function ComparisonSection() {
   return (
-    <section className="py-12 sm:py-20 md:py-32 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Title */}
-        <Reveal className="text-center mb-10 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-balance">
+    <section className="section-y">
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">
             Steffer vs. <span className="text-primary">Outras Soluções</span>
           </h2>
-          <p className="text-base sm:text-lg text-foreground/70 max-w-2xl mx-auto text-pretty px-2">
-            Compare e entenda por que somos a escolha certa para sua empresa
-          </p>
+          <p className="section-subtitle">Compare e entenda por que somos a escolha certa para sua empresa</p>
         </Reveal>
 
         <Reveal>
-        <Card className="overflow-hidden bg-background/50 border-primary/20">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-max sm:min-w-0">
-              <thead>
-                <tr className="border-b border-primary/20">
-                  <th className="text-left p-2 sm:p-4 font-semibold text-xs sm:text-sm text-foreground/80 min-w-[150px] sm:min-w-[200px]"></th>
-                  <th className="text-center p-2 sm:p-4 font-bold text-xs sm:text-sm text-primary bg-primary/10 min-w-[120px] sm:min-w-[140px]">
-                    Steffer
-                  </th>
-                  <th className="text-center p-2 sm:p-4 font-semibold text-xs sm:text-sm text-foreground/60 min-w-[120px] sm:min-w-[140px]">
-                    Contratar Dev
-                  </th>
-                  <th className="text-center p-2 sm:p-4 font-semibold text-xs sm:text-sm text-foreground/60 min-w-[120px] sm:min-w-[140px]">
-                    Fazer Sozinho
-                  </th>
-                  <th className="text-center p-2 sm:p-4 font-semibold text-xs sm:text-sm text-foreground/60 min-w-[120px] sm:min-w-[140px]">
-                    Agência
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisons.map((row, index) => (
-                  <tr key={index} className="border-b border-primary/10 last:border-0">
-                    <td className="p-2 sm:p-4 font-medium text-xs sm:text-sm text-foreground/80">{row.criteria}</td>
-                    <td className="text-center p-2 sm:p-4 bg-primary/5">
-                      {typeof row.steffer === "boolean" ? (
-                        row.steffer ? (
-                          <Check className="h-4 w-4 sm:h-5 sm:w-5 text-primary mx-auto" />
-                        ) : (
-                          <X className="h-4 w-4 sm:h-5 sm:w-5 text-foreground/30 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-primary font-semibold text-xs sm:text-sm">{row.steffer}</span>
-                      )}
-                    </td>
-                    <td className="text-center p-2 sm:p-4">
-                      {typeof row.dev === "boolean" ? (
-                        row.dev ? (
-                          <Check className="h-4 w-4 sm:h-5 sm:w-5 text-primary mx-auto" />
-                        ) : (
-                          <X className="h-4 w-4 sm:h-5 sm:w-5 text-foreground/30 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-foreground/60 text-xs sm:text-sm">{row.dev}</span>
-                      )}
-                    </td>
-                    <td className="text-center p-2 sm:p-4">
-                      {typeof row.diy === "boolean" ? (
-                        row.diy ? (
-                          <Check className="h-4 w-4 sm:h-5 sm:w-5 text-primary mx-auto" />
-                        ) : (
-                          <X className="h-4 w-4 sm:h-5 sm:w-5 text-foreground/30 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-foreground/60 text-xs sm:text-sm">{row.diy}</span>
-                      )}
-                    </td>
-                    <td className="text-center p-2 sm:p-4">
-                      {typeof row.agency === "boolean" ? (
-                        row.agency ? (
-                          <Check className="h-4 w-4 sm:h-5 sm:w-5 text-primary mx-auto" />
-                        ) : (
-                          <X className="h-4 w-4 sm:h-5 sm:w-5 text-foreground/30 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-foreground/60 text-xs sm:text-sm">{row.agency}</span>
-                      )}
-                    </td>
+          <Card className="overflow-hidden rounded-card bg-background/50 border-primary/20">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-max sm:min-w-0">
+                <thead>
+                  <tr className="border-b border-primary/20">
+                    <th className="p-2 sm:p-4 min-w-[150px] sm:min-w-[200px]">
+                      <span className="sr-only">Critério</span>
+                    </th>
+                    <th className="text-center p-2 sm:p-4 font-bold text-sm text-primary bg-primary/10 min-w-[120px] sm:min-w-[140px]">
+                      Steffer
+                    </th>
+                    {competitors.map((competitor) => (
+                      <th
+                        key={competitor.key}
+                        className="text-center p-2 sm:p-4 font-semibold text-sm text-foreground/70 min-w-[120px] sm:min-w-[140px]"
+                      >
+                        {competitor.label}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
+                </thead>
+                <tbody>
+                  {comparisons.map((row) => (
+                    <tr key={row.criteria} className="border-b border-primary/10 last:border-0">
+                      <th scope="row" className="text-left p-2 sm:p-4 font-medium text-sm text-foreground/80">
+                        {row.criteria}
+                      </th>
+                      <td className="text-center p-2 sm:p-4 bg-primary/5">
+                        <ComparisonCell value={row.steffer} highlight />
+                      </td>
+                      {competitors.map((competitor) => (
+                        <td key={competitor.key} className="text-center p-2 sm:p-4">
+                          <ComparisonCell value={row[competitor.key]} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
         </Reveal>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-6 sm:mt-8 px-2">
-          <p className="text-sm sm:text-base text-foreground/70">
+        <div className="text-center mt-8">
+          <p className="text-base text-foreground/70">
             Quer entender melhor como podemos ajudar sua empresa?{" "}
             <a href="#contato" className="text-primary hover:underline font-semibold">
               Fale com um especialista

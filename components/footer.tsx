@@ -80,12 +80,12 @@ export function Footer() {
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("casos-de-uso")}
+                <Link
+                  href="/clientes"
                   className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
                 >
                   Casos de Uso
-                </button>
+                </Link>
               </li>
               <li>
                 <Link
@@ -168,7 +168,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/cases/hospital-felicio-rocho"
+                  href="/clientes"
                   className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
                 >
                   Case Felício Rocho

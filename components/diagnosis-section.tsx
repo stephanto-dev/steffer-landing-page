@@ -6,13 +6,6 @@ import { Reveal } from "@/components/motion/reveal"
 import Link from "next/link"
 
 export function DiagnosisSection() {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
   const benefits = [
     {
       title: "Análise Personalizada",
@@ -39,13 +32,11 @@ export function DiagnosisSection() {
   return (
     <section
       id="diagnostico"
-      className="py-12 md:py-20 lg:py-32 px-4 sm:px-6 bg-gradient-to-br from-card-secondary via-background to-card-secondary"
+      className="section-y bg-gradient-to-br from-card-secondary via-background to-card-secondary"
     >
-      <div className="max-w-7xl mx-auto">
-        <Reveal>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 sm:mb-12 md:mb-16 text-balance">
-            Comece com um diagnóstico gratuito
-          </h2>
+      <div className="container-site">
+        <Reveal className="section-header">
+          <h2 className="section-title">Comece com um diagnóstico gratuito</h2>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start md:items-center">
@@ -66,7 +57,7 @@ export function DiagnosisSection() {
               </div>
             </div>
 
-            <div className="bg-card border border-primary/20 rounded-lg sm:rounded-xl p-4 sm:p-6">
+            <div className="bg-card border border-primary/20 rounded-card p-4 sm:p-6">
               <h4 className="font-semibold text-base sm:text-lg mb-2 sm:mb-3">
                 Por que o diagnóstico faz a diferença:
               </h4>
@@ -78,7 +69,17 @@ export function DiagnosisSection() {
           </Reveal>
 
           {/* Right Column - CTA */}
-          <Reveal index={1} className="bg-card border border-primary/30 rounded-lg sm:rounded-2xl p-6 sm:p-8 md:p-12 text-center">
+          <Reveal index={1} className="space-y-6">
+            {/* Pexels 34069 (free license), served as WebP by the Pexels CDN */}
+            <img
+              src="https://images.pexels.com/photos/34069/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Notebook aberto sobre uma mesa de trabalho, com um painel de dados na tela"
+              width={1200}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[3/2] object-cover rounded-card border border-primary/20"
+            />
+          <div className="bg-card border border-primary/30 rounded-card p-6 sm:p-8 md:p-12 text-center">
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center mb-6 sm:mb-8">
               <div className="inline-flex items-center gap-2 justify-center">
                 <span className="relative flex h-2 w-2 flex-shrink-0">
@@ -95,18 +96,18 @@ export function DiagnosisSection() {
             </div>
 
             <Button
+              asChild
               size="lg"
-              onClick={() => scrollToSection("contato")}
               className="bg-primary text-primary-foreground hover:bg-primary/90 glow-primary font-semibold h-14 px-8 text-base sm:text-lg w-full mb-3 active:scale-95 transition-transform"
             >
-              Agendar consultoria
+              <a href="#contato">Agendar consultoria</a>
             </Button>
 
             <Link href="/diagnostico-gratuito" className="text-sm text-primary hover:underline inline-block mb-6 sm:mb-8">
               Saber mais sobre o diagnóstico gratuito →
             </Link>
 
-            <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-foreground/70">
+            <div className="space-y-2 sm:space-y-3 text-sm text-foreground/70">
               <p className="flex items-center justify-center gap-2">
                 <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
                 <span>Diagnóstico 100% gratuito</span>
@@ -124,6 +125,7 @@ export function DiagnosisSection() {
                 <span>Primeira conversa em até 24h</span>
               </p>
             </div>
+          </div>
           </Reveal>
         </div>
       </div>

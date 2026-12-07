@@ -122,6 +122,13 @@ export function Header() {
               )}
             </div>
 
+            <Link
+              href="/clientes"
+              className="text-sm text-foreground/80 hover:text-primary transition-colors whitespace-nowrap"
+            >
+              Clientes
+            </Link>
+
             <Button
               asChild
               variant="outline"
@@ -133,6 +140,9 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden text-foreground flex-shrink-0"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -192,7 +202,7 @@ export function Header() {
                       key={service.href}
                       href={service.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-xs sm:text-sm text-foreground/70 hover:text-primary transition-colors"
+                      className="text-sm text-foreground/70 hover:text-primary transition-colors"
                     >
                       {service.name}
                     </Link>
@@ -200,6 +210,14 @@ export function Header() {
                 </div>
               )}
             </div>
+
+            <Link
+              href="/clientes"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
+            >
+              Clientes
+            </Link>
 
             <Button
               asChild

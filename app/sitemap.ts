@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/servicos/dados-dashboards`, lastModified: staticLastModified },
     { url: `${baseUrl}/teko`, lastModified: staticLastModified },
     { url: `${baseUrl}/cases/hospital-felicio-rocho`, lastModified: staticLastModified },
+    { url: `${baseUrl}/clientes`, lastModified: "2026-12-03" },
     { url: `${baseUrl}/diagnostico-gratuito`, lastModified: staticLastModified },
     { url: `${baseUrl}/solucoes/atendimento-whatsapp-com-ia`, lastModified: staticLastModified },
     { url: `${baseUrl}/solucoes/automacao-com-ia-para-ecommerce`, lastModified: staticLastModified },
