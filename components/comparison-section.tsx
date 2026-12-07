@@ -81,7 +81,8 @@ export function ComparisonSection() {
 
         <Reveal>
           <Card className="overflow-hidden rounded-card bg-background/50 border-primary/20">
-            <div className="overflow-x-auto">
+            {/* relative: the sr-only cells are absolute; without it they escape this scroll box and widen the page */}
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-max sm:min-w-0">
                 <thead>
                   <tr className="border-b border-primary/20">
