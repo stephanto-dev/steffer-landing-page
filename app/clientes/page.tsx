@@ -58,6 +58,7 @@ const STORIES: Record<string, VideoCaseStory> = {
       "O repasse completo, com os valores a pagar, sai em dois cliques. A gestão ficou mais ágil, ganhou tempo " +
       "e passou a ter informação confiável.",
     cta: { label: "Conhecer o Teko", href: "/teko" },
+    secondaryCta: { label: "Ler o case completo", href: "/cases/hospital-felicio-rocho" },
   },
 }
 
@@ -93,8 +94,8 @@ export default function ClientesPage() {
 
       <section className="section-y bg-card/30">
         <div className="container-site space-y-24">
-          {VIDEO_TESTIMONIALS.map((testimonial) => (
-            <VideoCase key={testimonial.anchor} testimonial={testimonial} story={STORIES[testimonial.anchor]} />
+          {VIDEO_TESTIMONIALS.map((testimonial, index) => (
+            <VideoCase key={testimonial.anchor} testimonial={testimonial} story={STORIES[testimonial.anchor]} priority={index === 0} />
           ))}
         </div>
       </section>

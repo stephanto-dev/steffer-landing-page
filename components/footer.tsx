@@ -168,7 +168,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/clientes"
+                  href="/cases/hospital-felicio-rocho"
                   className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
                 >
                   Case Felício Rocho

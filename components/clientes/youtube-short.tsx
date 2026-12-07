@@ -7,12 +7,13 @@ type YoutubeShortProps = {
   youtubeId: string
   /** Who speaks in the video, used in the play button label and iframe title */
   title: string
+  priority?: boolean
 }
 
 // Lite embed: shows only the thumbnail until the click, so the home does not
 // load YouTube's ~1MB player up front. youtube-nocookie avoids tracking cookies
 // before the visitor chooses to play.
-export function YoutubeShort({ youtubeId, title }: YoutubeShortProps) {
+export function YoutubeShort({ youtubeId, title, priority }: YoutubeShortProps) {
   const [isPlaying, setIsPlaying] = useState(false)
 
   return (
@@ -38,7 +39,8 @@ export function YoutubeShort({ youtubeId, title }: YoutubeShortProps) {
             alt=""
             width={480}
             height={360}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
             className="absolute inset-0 h-full w-full object-cover"
           />
           <span className="absolute inset-0 bg-foreground/20 transition-colors group-hover:bg-foreground/10" />
