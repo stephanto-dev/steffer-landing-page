@@ -8,7 +8,7 @@ const VYSION_DEMO_URL = "https://lp.vysion.steffer.com.br/#demonstracao"
 
 export function VysionHero() {
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-6 overflow-hidden">
+    <section className="relative pt-32 md:pt-40 px-6 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-accent/20 via-transparent to-transparent pointer-events-none" />
 
       <div className="container-site relative z-10">
@@ -51,17 +51,14 @@ export function VysionHero() {
           </div>
         </div>
 
-        <figure className="mx-auto mt-16 max-w-4xl">
+        <div className="mx-auto mt-16 max-w-4xl">
           <YoutubeVideo
             youtubeId="thgoPo-DQak"
             title="Demonstração do Vysion"
             orientation="horizontal"
             posterSrc="/images/vysion/demo-capa.webp"
           />
-          <figcaption className="mt-3 text-center text-sm text-foreground/70">
-            Veja o Vysion em ação (1 min 29 s)
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   )
