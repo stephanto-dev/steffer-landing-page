@@ -104,12 +104,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://lp.vysion.steffer.com.br/"
+                <Link
+                  href="/vysion"
                   className="text-sm sm:text-base text-foreground/70 hover:text-primary transition-colors"
                 >
                   Vysion
-                </a>
+                </Link>
               </li>
               <li>
                 <Link

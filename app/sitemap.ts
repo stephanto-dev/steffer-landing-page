@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/servicos/consultoria-automacao`, lastModified: staticLastModified },
     { url: `${baseUrl}/servicos/dados-dashboards`, lastModified: staticLastModified },
     { url: `${baseUrl}/teko`, lastModified: staticLastModified },
+    { url: `${baseUrl}/vysion`, lastModified: "2026-12-07" },
     { url: `${baseUrl}/cases/hospital-felicio-rocho`, lastModified: staticLastModified },
     { url: `${baseUrl}/clientes`, lastModified: "2026-12-03" },
     { url: `${baseUrl}/diagnostico-gratuito`, lastModified: staticLastModified },

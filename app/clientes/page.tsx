@@ -41,7 +41,7 @@ const STORIES: Record<string, VideoCaseStory> = {
       "O sistema virou o pilar do funcionamento do núcleo. Na implantação, foram mapeadas mais de 1.800 " +
       "tarefas que estavam perdidas. Hoje dá mais segurança e eficiência ao tratamento a longo prazo.",
     note: "Esse sistema nasceu no NNI e hoje é o Vysion, nossa plataforma clínica para neuroimunologia.",
-    cta: { label: "Conhecer o Vysion", href: "https://lp.vysion.steffer.com.br/" },
+    cta: { label: "Conhecer o Vysion", href: "/vysion" },
   },
   lourenco: {
     title: "Gestão de escalas médicas com rastreabilidade e repasse automático",
