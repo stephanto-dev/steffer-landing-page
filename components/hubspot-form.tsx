@@ -1,6 +1,24 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { trackLead } from "@/lib/ads-tracking"
+
+type SubmissionValue = { name?: string; value?: string }
+
+// Tenta achar o e-mail nos formatos que o HubSpot usa para avisar o envio.
+function emailFrom(data: unknown): string | undefined {
+  if (!data || typeof data !== "object") return undefined
+  const d = data as { submissionValues?: Record<string, unknown> | SubmissionValue[]; data?: SubmissionValue[] }
+  if (Array.isArray(d.data)) {
+    const field = d.data.find((f) => f.name === "email")
+    if (field?.value) return field.value
+  }
+  if (d.submissionValues && !Array.isArray(d.submissionValues)) {
+    const value = d.submissionValues.email
+    if (typeof value === "string") return value
+  }
+  return undefined
+}
 
 interface HubSpotFormProps {
   portalId: string
@@ -10,6 +28,25 @@ interface HubSpotFormProps {
 
 export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormProps) {
   const formRef = useRef<HTMLDivElement>(null)
+
+  // Conversão do Google Ads quando o formulário é enviado com sucesso.
+  // O HubSpot avisa por caminhos diferentes conforme a versão do formulário;
+  // ouvimos todos e o trackLead conta uma vez só.
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      const msg = event.data as { type?: string; eventName?: string; id?: string; data?: unknown } | null
+      if (msg?.type === "hsFormCallback" && msg.eventName === "onFormSubmitted" && msg.id === formId) {
+        trackLead(emailFrom(msg.data))
+      }
+    }
+    const onNewFormSuccess = () => trackLead()
+    window.addEventListener("message", onMessage)
+    window.addEventListener("hs-form-event:on-submission:success", onNewFormSuccess)
+    return () => {
+      window.removeEventListener("message", onMessage)
+      window.removeEventListener("hs-form-event:on-submission:success", onNewFormSuccess)
+    }
+  }, [formId])
 
   useEffect(() => {
     // Load HubSpot script
@@ -31,6 +68,9 @@ export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormPro
           onFormReady: () => {
             // Apply custom styling after form loads
             applyCustomStyling()
+          },
+          onFormSubmitted: (_form: unknown, data: unknown) => {
+            trackLead(emailFrom(data))
           },
         })
       }

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { CONTACT } from "@/lib/constants"
+import { GoogleAdsTag } from "@/components/google-ads-tag"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -84,10 +85,10 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  verification: {
-    google: "your-google-site-verification-code",
-    yandex: "your-yandex-verification-code",
-  },
+  // Só publica a meta tag quando o código do Search Console estiver configurado.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 }
 
 export const viewport: Viewport = {
@@ -107,6 +108,7 @@ export default function RootLayout({
       <body className={`${inter.className} font-sans antialiased`}>
         {children}
         <Analytics />
+        <GoogleAdsTag />
         <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/50634073.js" />
       </body>
     </html>

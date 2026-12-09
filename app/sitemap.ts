@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/solucoes/automacao-com-ia-para-ecommerce`, lastModified: staticLastModified },
     { url: `${baseUrl}/solucoes/software-sob-medida-para-pme`, lastModified: staticLastModified },
     { url: `${baseUrl}/solucoes/dev-agencia-ou-consultoria`, lastModified: staticLastModified },
+    { url: `${baseUrl}/politica-de-privacidade`, lastModified: "2026-12-09" },
   ];
 
   try {
