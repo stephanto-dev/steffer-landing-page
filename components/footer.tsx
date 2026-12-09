@@ -213,6 +213,11 @@ export function Footer() {
             © {new Date().getFullYear()} Steffer. Parceiros em automação e IA
             que geram resultados reais.
           </p>
+          <p className="mt-2">
+            <Link href="/politica-de-privacidade" className="hover:text-primary transition-colors">
+              Política de privacidade
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

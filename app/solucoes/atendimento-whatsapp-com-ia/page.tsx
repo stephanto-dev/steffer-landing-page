@@ -9,6 +9,10 @@ import { ContactSection } from "@/components/contact-section"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { DEFAULT_OG_IMAGE } from "@/lib/constants"
+import { TextTestimonialCard } from "@/components/clientes/text-testimonial-card"
+import { TEXT_TESTIMONIALS } from "@/lib/testimonials"
+
+const gonferrTestimonial = TEXT_TESTIMONIALS.find((t) => t.company === "Gonferr Construir")
 
 export const metadata: Metadata = {
   title: "Atendimento no WhatsApp com IA para empresas | Steffer",
@@ -124,6 +128,16 @@ export default function AtendimentoWhatsAppIAPage() {
       />
       <WhenMakesSense points={whenMakesSensePoints} />
       <WhatDelivers items={whatDeliversItems} />
+      {gonferrTestimonial && (
+        <section className="pb-20 md:pb-28 px-6">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center text-balance">
+              Quem já <span className="text-primary">usa</span>
+            </h2>
+            <TextTestimonialCard testimonial={gonferrTestimonial} />
+          </div>
+        </section>
+      )}
       <HowWorks steps={howWorksSteps} />
       <SimpleFAQ faqs={faqs} />
       <section className="py-12 px-6 text-center">

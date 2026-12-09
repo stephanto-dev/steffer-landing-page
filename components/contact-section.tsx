@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 import { HubSpotForm } from "./hubspot-form"
 
 export function ContactSection() {
@@ -34,7 +35,10 @@ export function ContactSection() {
             )}
 
             <p className="text-sm text-foreground/70 text-center mt-6">
-              Ao enviar este formulário, você concorda com nossa política de privacidade
+              Ao enviar este formulário, você concorda com nossa{" "}
+              <Link href="/politica-de-privacidade" className="underline hover:text-primary">
+                política de privacidade
+              </Link>
             </p>
           </div>
         </div>
