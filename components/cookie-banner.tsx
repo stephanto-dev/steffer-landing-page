@@ -83,10 +83,10 @@ export function CookieBanner() {
       onKeyDown={(event) => {
         if (event.key === "Escape" && isEditing) closePreferences()
       }}
-      className="fixed inset-x-3 bottom-3 z-40 rounded-card border border-border bg-card p-3 text-sm text-card-foreground shadow-xl sm:right-auto sm:bottom-6 sm:left-6 sm:w-[380px] sm:p-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
+      className="fixed inset-x-3 bottom-3 z-40 rounded-card border border-border bg-card p-3 text-sm text-card-foreground shadow-xl sm:right-auto sm:bottom-6 sm:left-6 sm:w-[380px] sm:p-4 md:inset-x-0 md:bottom-0 md:w-auto md:rounded-none md:border-x-0 md:border-b-0 md:px-6 md:py-8 md:text-base motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
     >
       {isEditing ? (
-        <>
+        <div className="md:container-site">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 ref={titleRef} tabIndex={-1} className="font-semibold outline-none">
               Preferências de cookies
@@ -96,33 +96,35 @@ export function CookieBanner() {
             </button>
           </div>
           <p className="mb-3 text-foreground/70">Os cookies essenciais ficam sempre ligados.</p>
-          {CATEGORIES.map(({ key, name, description }) => (
-            <label key={key} className="mb-3 flex cursor-pointer items-start gap-3">
-              <input
-                type="checkbox"
-                checked={draft[key]}
-                onChange={(event) => setDraft({ ...draft, [key]: event.target.checked })}
-                className="mt-0.5 size-4 shrink-0 accent-primary"
-              />
-              <span>
-                <span className="font-medium">{name}</span>
-                <span className="block text-foreground/70">{description}</span>
-              </span>
-            </label>
-          ))}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="md:grid md:grid-cols-2 md:gap-8">
+            {CATEGORIES.map(({ key, name, description }) => (
+              <label key={key} className="mb-3 flex cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
+                  checked={draft[key]}
+                  onChange={(event) => setDraft({ ...draft, [key]: event.target.checked })}
+                  className="mt-0.5 size-4 shrink-0 accent-primary"
+                />
+                <span>
+                  <span className="font-medium">{name}</span>
+                  <span className="block text-foreground/70">{description}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2 md:ml-auto md:w-80">
             <ChoiceButton onClick={() => choose(REFUSE_ALL)}>Recusar</ChoiceButton>
             <ChoiceButton onClick={() => choose(draft)}>Salvar</ChoiceButton>
           </div>
-        </>
+        </div>
       ) : (
-        <>
+        <div className="md:container-site md:grid md:grid-cols-[1fr_20rem] md:items-center md:gap-x-8">
           <p>Usamos cookies para medir visitas e anúncios. Você escolhe.</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3">
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 md:row-span-2 md:mt-0">
             <ChoiceButton onClick={() => choose(REFUSE_ALL)}>Recusar</ChoiceButton>
             <ChoiceButton onClick={() => choose(ACCEPT_ALL)}>Aceitar</ChoiceButton>
           </div>
-          <div className="mt-2 flex justify-center gap-4 text-xs text-foreground/70">
+          <div className="mt-2 flex justify-center gap-4 text-xs text-foreground/70 md:mt-1 md:justify-start md:text-sm">
             <button type="button" onClick={openPreferences} className="underline hover:text-foreground">
               Preferências
             </button>
@@ -130,7 +132,7 @@ export function CookieBanner() {
               Política de privacidade
             </Link>
           </div>
-        </>
+        </div>
       )}
     </section>
   )
@@ -143,7 +145,7 @@ function ChoiceButton({ onClick, children }: { onClick: () => void; children: st
       type="button"
       variant="outline"
       onClick={onClick}
-      className="border-primary/50 text-foreground hover:bg-primary/10 hover:text-foreground font-semibold"
+      className="border-primary/50 text-foreground hover:bg-primary/10 hover:text-foreground font-semibold md:h-11 md:text-base"
     >
       {children}
     </Button>
