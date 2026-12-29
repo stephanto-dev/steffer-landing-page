@@ -3,7 +3,9 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { CONTACT } from "@/lib/constants"
+import { CookieBanner } from "@/components/cookie-banner"
 import { GoogleAdsTag } from "@/components/google-ads-tag"
+import { HubSpotTracking } from "@/components/hubspot-tracking"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -106,10 +108,12 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className={`${inter.className} font-sans antialiased`}>
+        {/* First in the page, so keyboard and screen reader users find it right away */}
+        <CookieBanner />
         {children}
         <Analytics />
         <GoogleAdsTag />
-        <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/50634073.js" />
+        <HubSpotTracking />
       </body>
     </html>
   )

@@ -16,3 +16,9 @@ export const DEFAULT_OG_IMAGE = {
 };
 
 export const INDEXNOW_KEY = "0373a29abe7428d333fe8e7840de8658";
+
+/**
+ * Date of the published privacy policy, shown on the policy page. Changing it asks
+ * every visitor for consent again, because they agreed to the previous text.
+ */
+export const PRIVACY_POLICY_VERSION = "2026-12-28";

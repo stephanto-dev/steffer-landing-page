@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 
 export function Footer() {
   const scrollToSection = (id: string) => {
@@ -217,6 +218,14 @@ export function Footer() {
             <Link href="/politica-de-privacidade" className="hover:text-primary transition-colors">
               Política de privacidade
             </Link>
+            <span aria-hidden="true"> · </span>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="hover:text-primary transition-colors"
+            >
+              Preferências de cookies
+            </button>
           </p>
         </div>
       </div>
