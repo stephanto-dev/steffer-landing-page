@@ -119,7 +119,7 @@ export function CookieBanner() {
         </div>
       ) : (
         <div className="md:container-site md:grid md:grid-cols-[1fr_20rem] md:items-center md:gap-x-8">
-          <p>Usamos cookies para medir visitas e anúncios. Você escolhe.</p>
+          <p>Nosso site usa cookies para melhorar a navegação e medir nossos anúncios.</p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 md:row-span-2 md:mt-0">
             <ChoiceButton onClick={() => choose(REFUSE_ALL)}>Recusar</ChoiceButton>
             <ChoiceButton onClick={() => choose(ACCEPT_ALL)}>Aceitar</ChoiceButton>
