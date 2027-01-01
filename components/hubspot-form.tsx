@@ -49,16 +49,18 @@ export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormPro
   }, [formId])
 
   useEffect(() => {
-    // Load HubSpot script
-    const script = document.createElement("script")
-    script.src = "//js.hsforms.net/forms/embed/v2.js"
-    script.async = true
-    script.charset = "utf-8"
-    document.body.appendChild(script)
+    const container = formRef.current
+    if (!container) return
 
-    script.onload = () => {
+    let script: HTMLScriptElement | undefined
+    let style: HTMLStyleElement | undefined
+    let loaded = false
+    let active = true
+    let observer: IntersectionObserver | undefined
+
+    const createForm = () => {
       // @ts-ignore - HubSpot global object
-      if (window.hbspt && formRef.current) {
+      if (active && window.hbspt && formRef.current) {
         // @ts-ignore
         window.hbspt.forms.create({
           region: region,
@@ -66,8 +68,7 @@ export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormPro
           formId: formId,
           target: `#hubspot-form-${formId}`,
           onFormReady: () => {
-            // Apply custom styling after form loads
-            applyCustomStyling()
+            if (active) style = applyCustomStyling()
           },
           onFormSubmitted: (_form: unknown, data: unknown) => {
             trackLead(emailFrom(data))
@@ -76,11 +77,44 @@ export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormPro
       }
     }
 
-    return () => {
-      // Cleanup
-      if (document.body.contains(script)) {
-        document.body.removeChild(script)
+    const loadForm = () => {
+      if (loaded) return
+      loaded = true
+      observer?.disconnect()
+      // Reuse the HubSpot API if it was loaded on an earlier mount.
+      // @ts-ignore - HubSpot global object
+      if (window.hbspt?.forms) {
+        createForm()
+        return
       }
+      script = document.createElement("script")
+      script.src = "//js.hsforms.net/forms/embed/v2.js"
+      script.async = true
+      script.charset = "utf-8"
+      script.onload = createForm
+      document.body.appendChild(script)
+    }
+
+    const target = container.closest("section#contato") || container
+    const rect = target.getBoundingClientRect()
+    if (!("IntersectionObserver" in window) || (rect.top <= window.innerHeight + 600 && rect.bottom >= -600)) {
+      loadForm()
+    } else {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadForm()
+      }, { rootMargin: "600px" })
+      observer.observe(target)
+    }
+
+    return () => {
+      active = false
+      observer?.disconnect()
+      if (script) {
+        script.onload = null
+        script.remove()
+      }
+      style?.remove()
+      container.replaceChildren()
     }
   }, [portalId, formId, region])
 
@@ -174,10 +208,11 @@ export function HubSpotForm({ portalId, formId, region = "na1" }: HubSpotFormPro
       }
     `
     document.head.appendChild(style)
+    return style
   }
 
   return (
-    <div ref={formRef} id={`hubspot-form-${formId}`} className="hubspot-form-container">
+    <div ref={formRef} id={`hubspot-form-${formId}`} className="hubspot-form-container min-h-[845px] md:min-h-[737px]">
       {/* HubSpot form will be injected here */}
     </div>
   )

@@ -27,9 +27,15 @@ function CaseParagraph({ label, children }: { label: string; children: ReactNode
 export function VideoCase({ testimonial, story, priority }: { testimonial: VideoTestimonial; story: VideoCaseStory; priority?: boolean }) {
   return (
     <article id={testimonial.anchor} className="grid items-start gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
-      <Reveal className="mx-auto w-full max-w-xs md:sticky md:top-28">
-        <YoutubeVideo youtubeId={testimonial.youtubeId} title={testimonial.name} priority={priority} />
-      </Reveal>
+      {priority ? (
+        <div className="mx-auto w-full max-w-xs md:sticky md:top-28">
+          <YoutubeVideo youtubeId={testimonial.youtubeId} title={testimonial.name} priority={priority} />
+        </div>
+      ) : (
+        <Reveal className="mx-auto w-full max-w-xs md:sticky md:top-28">
+          <YoutubeVideo youtubeId={testimonial.youtubeId} title={testimonial.name} priority={priority} />
+        </Reveal>
+      )}
 
       <Reveal index={1} className="space-y-5">
         <ClientLogoImage logo={testimonial.logo} />
